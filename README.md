@@ -94,8 +94,12 @@ learn-go/
 ├── docs/                setup, cheat sheet, compiler errors, grading, links
 ├── grade/               the autograder (Go, of course)
 ├── grades/              your scores and reviews
-└── .claude/skills/      /grade, /hint and /quiz for Claude Code
+├── instructor/          ⚠ solutions and teacher material. Finish the module first!
+├── AGENTS.md            tells AI tools to teach, not to do the work
+└── .claude/             /grade, /hint and /quiz, and the lock on your coursework
 ```
+
+**Your AI is a teacher here.** It explains, hints and grades, but it won't write your labs. [How that works](docs/grading.md#ai-is-a-teacher-here).
 
 ## When you're stuck
 

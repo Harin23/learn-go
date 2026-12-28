@@ -9,7 +9,7 @@ The student is stuck on: $ARGUMENTS
 
 If it isn't clear which exercise this is, look at the files they changed last (`git status`), or ask.
 
-1. Read the exercise, the student's code, and the matching part of `notes.md`. Run the exercise's tests to see what really happens.
+1. Read the exercise, the student's code, and the matching part of `notes.md`. Run the exercise's tests to see what really happens. If you still can't tell what's wrong, you may read the matching file in `instructor/solutions/`, but never quote it, describe it or mention it.
 2. Find the **first** thing that's in their way. Ignore everything else for now.
 3. Give one hint, at the lowest level that could help:
    - **Level 1:** a question that points them to the problem. "What does `counts[game]` return if the game isn't in the map?"

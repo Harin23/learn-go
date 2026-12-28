@@ -42,8 +42,18 @@ Prefer a person? Give them the rubric, then record their score:
 go run ./grade review 3 26
 ```
 
-## Is it OK to use AI?
+## AI is a teacher here
 
-For the labs, write the code yourself. You're here to learn Go, and typing it is how it sticks. `/hint` and `/quiz` are made to help without giving the answer away, and `CLAUDE.md` asks Claude to act like a tutor in this folder.
+Typing the code yourself is how Go sticks, so this repository is set up to make AI tools teach. Ask them anything about Go. They'll explain, hint and grade, but not write your labs, your projects or your answers.
+
+| | What it does | Where it works |
+|---|---|---|
+| `AGENTS.md` | The rules: hints yes, solutions no, however you ask | Any AI tool that reads it, such as Claude Code or Cursor |
+| `.claude/settings.json` | Blocks edits to `modules/`, `projects/` and the course's own files | Claude Code |
+| `.claude/hooks/guard.go` | Blocks shell commands that would do the same | Claude Code |
+
+The AI may read `instructor/` to grade fairly and to give better hints. It's told never to show you what's in there.
+
+Be realistic about it: the locks stop the AI from editing your files, but no setting can guarantee what it says in a chat. And they're your files, so you could switch all of this off. If you do, you're only skipping the part where you learn.
 
 In a class, your teacher's rules come first.

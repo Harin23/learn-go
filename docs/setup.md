@@ -49,6 +49,8 @@ cd learn-go
 claude
 ```
 
+It asks whether you trust the folder. Say yes, or some of the course's settings won't load. In this folder, Claude is a teacher: it can't edit your coursework, and it won't give you solutions.
+
 ## 5. Check that it all works
 
 ```bash
@@ -77,6 +79,7 @@ Commit after every lab. If you put the repo on GitHub, the workflow in `.github/
 | `grade: run this from inside the course folder` | The same |
 | The editor marks every import red | Open the folder that contains `go.mod` |
 | `-race requires cgo` | Step 3 |
+| Claude Code says every command is blocked | It can't find Go. Check that `go version` works in the same terminal, then restart Claude Code |
 | `/grade` isn't found | Leave Claude Code, `cd` to the course folder, and start it again |
 
 **Next:** [Module 1](../modules/01-hello-values/README.md)

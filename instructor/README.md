@@ -1,6 +1,6 @@
-# Instructor pack: Learn Go at the Gopher Arcade
+# Instructor folder
 
-**Keep this folder away from students.** It has every solution and the answer key.
+⚠ **Taking the course? Finish the module before you look in here.**
 
 | | |
 |---|---|
@@ -9,29 +9,22 @@
 | `teaching-guide.md` | A plan for each session, common mistakes, and a timetable |
 | `tool/` | Grade a whole class, and check the course after you edit it |
 
-If you're the one learning, put this pack somewhere out of reach until you've finished a module. Comparing afterwards is useful, and peeking before isn't.
+AI tools are allowed to read this folder, so that they can grade fairly and give better hints. `AGENTS.md` tells them never to show it to the student.
 
-The commands below expect the two folders side by side:
+## Teaching a class with it
 
-```
-somewhere/
-├── learn-go/                 give this to students
-└── learn-go-instructor/      this folder
-```
-
-## Setting up a class
-
-1. Put `learn-go/` in a Git repository, and have each student make their own **private** copy.
-2. Have them do `docs/setup.md` before the first session. Laptops are the most common delay.
-3. Decide on your AI rules, and say them out loud. `CLAUDE.md` asks Claude Code to act as a tutor, but it's guidance and not a lock: students can edit it or use another tool.
+1. **Make a copy of the repository without this folder for your students.** Anyone who can see the repository can read the solutions. Deleting the folder in a later commit isn't enough, because it stays in the Git history, so start the student copy as a new repository. `/grade` still works without the folder.
+2. Have each student make their own **private** copy of that.
+3. Have them do `docs/setup.md` before the first session. Laptops are the most common delay.
+4. Decide on your AI rules, and say them out loud. The course makes Claude Code act as a teacher, but students can change those files or use another tool.
 
 ## Grading a class
 
 Put each student's repository in one folder, named after the student:
 
 ```bash
-cd learn-go-instructor/tool
-go run . class -subs ../../submissions -out grades.csv
+cd instructor/tool
+go run . class -subs ../../../submissions -out grades.csv
 ```
 
 For each student, the tool takes a **clean copy of your course** and adds only the student's own files. Tests, `grading.json` and scores come from you, so editing them gains nothing. You get a CSV with 70 autograder points per unit.
@@ -51,7 +44,9 @@ The other 30 points are for reviewing: use the rubric in each README, plus `answ
 
 ## Changing the course
 
-After any edit, run these from `tool/`:
+Claude Code can't edit the course, by design. To let it help you with that, move `.claude/settings.json` out of the folder yourself, tell it that you're maintaining the course and not taking it, and put the file back afterwards.
+
+Do this in a clean copy of the course, not one with your lab work in it. After any edit, run these from `instructor/tool`:
 
 ```bash
 go run . manifest    # record the new versions of course files, so students see no warning

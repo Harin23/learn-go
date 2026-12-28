@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/modules/**)",
+      "Edit(/projects/**)",
+      "Edit(/instructor/**)",
+      "Edit(/grade/**)",
+      "Edit(/.claude/**)",
+      "Edit(/AGENTS.md)",
+      "Edit(/CLAUDE.md)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "go",
+            "args": ["run", "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.go", "${CLAUDE_PROJECT_DIR}"],
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

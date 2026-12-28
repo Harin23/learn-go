@@ -1,9 +1,9 @@
 // Command tool is the instructor's helper. Run it from the instructor/tool folder.
 //
-//	go run . verify   -course ../../learn-go                 check that every solution scores 70/70
-//	go run . notes    -course ../../learn-go                 run every notes example and compare its output
-//	go run . manifest -course ../../learn-go                 re-record the course files after you edit them
-//	go run . class    -course ../../learn-go -subs DIR       grade a folder of student repos into a CSV
+//	go run . verify            check that every solution scores 70/70
+//	go run . notes             run every notes example and compare its output
+//	go run . manifest          re-record the course files after you edit them
+//	go run . class -subs DIR   grade a folder of student repos into a CSV
 package main
 
 import (
@@ -27,7 +27,7 @@ func main() {
 		os.Exit(2)
 	}
 	flags := flag.NewFlagSet(os.Args[1], flag.ExitOnError)
-	course := flags.String("course", "../../learn-go", "path to the student course")
+	course := flags.String("course", "../..", "path to the course")
 	solutions := flags.String("solutions", "../solutions", "path to the solutions (verify)")
 	subs := flags.String("subs", "", "folder with one student repo per subfolder (class)")
 	out := flags.String("out", "grades.csv", "CSV file to write (class)")
@@ -144,12 +144,18 @@ func gradeCopy(course, extra string, replace bool, keep func(rel string) bool) (
 	}
 	defer os.RemoveAll(tmp)
 	work := filepath.Join(tmp, "course")
-	if err := os.CopyFS(work, os.DirFS(course)); err != nil {
+	// Only what grading needs: not .git, and not this folder.
+	for _, dir := range []string{"modules", "projects", "grade"} {
+		if err := os.CopyFS(filepath.Join(work, dir), os.DirFS(filepath.Join(course, dir))); err != nil {
+			return nil, "", err
+		}
+	}
+	mod, err := os.ReadFile(filepath.Join(course, "go.mod"))
+	if err != nil {
 		return nil, "", err
 	}
-	old, _ := filepath.Glob(filepath.Join(work, "grades", "*.json"))
-	for _, f := range old {
-		os.Remove(f)
+	if err := os.WriteFile(filepath.Join(work, "go.mod"), mod, 0o644); err != nil {
+		return nil, "", err
 	}
 	if replace {
 		err := walkWork(work, func(rel string, _ []byte) error {
