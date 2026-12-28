@@ -5,6 +5,7 @@
 //	go run ./grade p1           grade project 1
 //	go run ./grade all          grade everything
 //	go run ./grade review 3 26  record a review score (0-30) for module 3
+//	go run ./grade summary      print a Markdown table of the last results (for GitHub)
 //
 // Reading this file is a fine exercise once you've finished module 7.
 package main
@@ -45,6 +46,9 @@ func run(args []string) error {
 			}
 		}
 		return showProgress(root, units)
+
+	case args[0] == "summary":
+		return writeSummary(os.Stdout, root, units)
 
 	case args[0] == "review":
 		if len(args) != 3 {

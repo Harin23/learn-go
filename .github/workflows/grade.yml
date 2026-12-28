@@ -1,17 +1,70 @@
 name: grade
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: # adds a "Run workflow" button on the Actions tab
 
-permissions:
-  contents: read
+# A new push replaces a run that's still going.
+concurrency:
+  group: grade-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
 
 jobs:
+  # Runs the student's code, so it gets no permission to change anything.
   grade:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      summary: ${{ steps.summary.outputs.summary }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@v7
         with:
           go-version: stable
-      # Prints the score table. It doesn't fail when work is unfinished.
-      - run: go run ./grade all
+          cache: false # there are no dependencies to cache
+      # Unfinished modules don't fail the run: the table shows how far you are.
+      - name: Grade everything
+        run: go run ./grade all
+      - name: Show the score table
+        id: summary
+        run: |
+          go run ./grade summary > "$RUNNER_TEMP/summary.md"
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          end="end-$RANDOM-$RANDOM-$RANDOM"
+          {
+            echo "summary<<$end"
+            cat "$RUNNER_TEMP/summary.md"
+            echo "$end"
+          } >> "$GITHUB_OUTPUT"
+
+  # Posts one comment on the pull request, and updates it after every push. Pull
+  # requests from forks are skipped, because GitHub doesn't let them comment.
+  comment:
+    needs: grade
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Add or update the comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SUMMARY: ${{ needs.grade.outputs.summary }}
+        run: |
+          id=$(gh api --paginate "repos/$REPO/issues/$PR/comments" --jq '
+            .[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- learngo-grade -->"))) | .id' | tail -n 1)
+          if [ -n "$id" ]; then
+            gh api --method PATCH "repos/$REPO/issues/comments/$id" -f body="$SUMMARY" --silent
+          else
+            gh api --method POST "repos/$REPO/issues/$PR/comments" -f body="$SUMMARY" --silent
+          fi
