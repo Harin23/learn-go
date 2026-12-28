@@ -1,0 +1,42 @@
+package main
+
+import (
+	"fmt"
+	"strings"
+)
+
+// Greeting returns "Welcome to the Gopher Arcade, Ada!" for the name "Ada".
+// If name is empty, greet "player one" instead.
+func Greeting(name string) string {
+	if name == "" {
+		name = "player one"
+	}
+	return fmt.Sprintf("Welcome to the Gopher Arcade, %s!", name)
+}
+
+// Marquee returns the title in upper case inside a box of stars. The box is
+// exactly as wide as it needs to be, and there is no newline at the end:
+//
+//	***************
+//	* ACORN DROP! *
+//	***************
+//
+// Titles only use plain English letters, so len is safe here.
+func Marquee(title string) string {
+	border := strings.Repeat("*", len(title)+4)
+	return border + "\n* " + strings.ToUpper(title) + " *\n" + border
+}
+
+// PlayerCard returns a line like this one (the balance always has 2 decimals):
+//
+//	Ada | level 3 | $1.50 | vip: true
+func PlayerCard(name string, level int, dollars float64, vip bool) string {
+	return fmt.Sprintf("%s | level %d | $%.2f | vip: %t", name, level, dollars, vip)
+}
+
+func main() {
+	fmt.Println(Marquee("Gopher Arcade"))
+	fmt.Println(Greeting("Ada"))
+	fmt.Println(Greeting(""))
+	fmt.Println(PlayerCard("Ada", 3, 1.5, true))
+}
