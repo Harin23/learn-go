@@ -1,0 +1,18 @@
+{
+  "id": "p2",
+  "title": "Night Shift",
+  "labs": [
+    {
+      "dir": ".",
+      "tests": [
+        { "name": "TestStart", "points": 2, "about": "the game starts in the Lobby, and quits", "see": "README.md, rules 1, 2 and 4" },
+        { "name": "TestWalkAround", "points": 4, "about": "every exit leads to the right room", "see": "README.md, The map" },
+        { "name": "TestBadCommands", "points": 3, "about": "nonsense gets a polite answer", "see": "README.md, rule 3" },
+        { "name": "TestItems", "points": 4, "about": "take, use and inventory work", "see": "README.md, rule 3" },
+        { "name": "TestDarkWorkshop", "points": 3, "about": "the Workshop needs the flashlight", "see": "README.md, The map" },
+        { "name": "TestLockedDoor", "points": 2, "about": "the door stays locked without power", "see": "README.md, The map" },
+        { "name": "TestEscape", "points": 4, "about": "you can win", "see": "README.md, The map" }
+      ]
+    }
+  ]
+}

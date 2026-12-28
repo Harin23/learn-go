@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gopher Arcade Leaderboard</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --night: #14213d; --panel: #1d2f55; --line: #35497a;
+    --paper: #f3f0e6; --dim: #a9b6d3; --ticket: #ffb627; --coin: #6fd3c1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--night); color: var(--paper);
+    font: 16px/1.5 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 56px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; }
+  h1 { margin: 0; font-size: clamp(26px, 5vw, 40px); line-height: 1.1; color: var(--ticket); }
+  #status { color: var(--dim); font-size: 14px; }
+  #status.live { color: var(--coin); }
+  .games { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 16px; }
+  button {
+    font: inherit; font-size: 14px; color: var(--paper); background: none; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 4px; padding: 6px 12px;
+  }
+  button:hover { border-color: var(--ticket); }
+  button[aria-pressed="true"], form button { background: var(--ticket); border-color: var(--ticket); color: var(--night); font-weight: 700; }
+  :focus-visible { outline: 2px solid var(--coin); outline-offset: 2px; }
+  ol { list-style: none; margin: 0; padding: 0; background: var(--panel); border-radius: 6px; }
+  li { display: grid; grid-template-columns: 3ch 1fr auto; gap: 0 16px; padding: 12px 18px; border-top: 1px solid var(--line); }
+  li:first-child { border-top: 0; font-size: 1.25em; color: var(--ticket); }
+  li .place { color: var(--dim); text-align: right; }
+  li .who { overflow-wrap: anywhere; }
+  li .game { color: var(--dim); font-size: 14px; margin-left: 10px; }
+  li .points { font-variant-numeric: tabular-nums; font-weight: 700; }
+  li.empty { display: block; font-size: 1em; color: var(--dim); }
+  form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-top: 28px; }
+  label { display: grid; gap: 4px; font-size: 14px; color: var(--dim); flex: 1 1 160px; }
+  input { font: inherit; width: 100%; color: var(--paper); background: var(--night); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; }
+  #reply { min-height: 1.5em; margin: 12px 0 0; color: var(--coin); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Gopher Arcade</h1>
+    <span id="status">connecting</span>
+  </header>
+  <div class="games" id="games"></div>
+  <ol id="scores"></ol>
+  <form id="add">
+    <label>Player <input name="player" required maxlength="20"></label>
+    <label>Game <input name="game" required maxlength="30"></label>
+    <label>Points <input name="points" type="number" min="0" required></label>
+    <button>Add score</button>
+  </form>
+  <p id="reply" role="status"></p>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let game = "";
+
+  // textContent, never innerHTML: player names come from strangers.
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  async function getJSON(url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`${url} answered ${res.status}`);
+    return res.json();
+  }
+
+  function drawGames(games) {
+    const names = ["", ...games.map((g) => g.name)];
+    // Leave the buttons alone if nothing changed, so keyboard focus isn't lost.
+    const key = JSON.stringify([names, game]);
+    if ($("games").dataset.key === key) return;
+    $("games").dataset.key = key;
+    $("games").replaceChildren(...names.map((name) => {
+      const b = el("button", "", name || "All games");
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(name === game));
+      b.onclick = () => { game = name; refresh(); };
+      return b;
+    }));
+  }
+
+  function drawScores(scores) {
+    if (scores.length === 0) {
+      $("scores").replaceChildren(el("li", "empty", "No scores yet. Add one below, or send in the bots."));
+      return;
+    }
+    $("scores").replaceChildren(...scores.map((s, i) => {
+      const who = el("span", "who", s.player);
+      if (!game) who.append(el("span", "game", s.game));
+      const li = el("li");
+      li.append(el("span", "place", i + 1), who, el("span", "points", s.points.toLocaleString("en")));
+      return li;
+    }));
+  }
+
+  async function refresh() {
+    try {
+      const query = new URLSearchParams({ top: "10" });
+      if (game) query.set("game", game);
+      const [games, scores] = await Promise.all([getJSON("/games"), getJSON(`/scores?${query}`)]);
+      drawGames(games);
+      drawScores(scores);
+      $("status").textContent = `live, ${games.reduce((n, g) => n + g.plays, 0)} plays`;
+      $("status").className = "live";
+    } catch (err) {
+      $("status").textContent = `offline: ${err.message}`;
+      $("status").className = "";
+    }
+  }
+
+  $("add").onsubmit = async (event) => {
+    event.preventDefault();
+    const form = new FormData(event.target);
+    try {
+      const res = await fetch("/scores", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ player: form.get("player"), game: form.get("game"), points: Number(form.get("points")) }),
+      });
+      const body = await res.json();
+      $("reply").textContent = res.ok ? `${body.player} is number ${body.rank} on ${body.game}` : body.error;
+      if (res.ok) refresh();
+    } catch (err) {
+      $("reply").textContent = `Couldn't send the score: ${err.message}`;
+    }
+  };
+
+  refresh();
+  setInterval(refresh, 1000);
+</script>
+</body>
+</html>

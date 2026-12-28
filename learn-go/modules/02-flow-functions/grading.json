@@ -1,0 +1,23 @@
+{
+  "id": "02",
+  "title": "Flow and functions",
+  "labs": [
+    {
+      "dir": "lab1-prize-wheel",
+      "tests": [
+        { "name": "TestTicketsFor", "points": 4, "about": "every tier and the jackpot pay correctly", "see": "notes.md §3" },
+        { "name": "TestCountdown", "points": 2, "about": "Countdown counts down to GO!", "see": "notes.md §2" },
+        { "name": "TestTotalTickets", "points": 2, "about": "TotalTickets adds any number of payouts", "see": "notes.md §5" }
+      ]
+    },
+    {
+      "dir": "lab2-guessing-booth",
+      "tests": [
+        { "name": "TestJudge", "points": 2, "about": "Judge gives the right hint", "see": "notes.md §4" },
+        { "name": "TestPlay", "points": 4, "about": "Play stops at a win or after 5 guesses", "see": "notes.md §5" },
+        { "name": "TestNewCounter", "points": 2, "about": "each counter keeps its own count", "see": "notes.md §6" },
+        { "name": "TestRunRound", "points": 3, "about": "lights go off, even after a crash", "see": "notes.md §7" }
+      ]
+    }
+  ]
+}

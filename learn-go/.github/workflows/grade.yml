@@ -1,0 +1,17 @@
+name: grade
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+      # Prints the score table. It doesn't fail when work is unfinished.
+      - run: go run ./grade all

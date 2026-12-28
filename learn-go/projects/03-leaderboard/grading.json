@@ -1,0 +1,21 @@
+{
+  "id": "p3",
+  "title": "The Leaderboard",
+  "labs": [
+    {
+      "dir": "acceptance",
+      "tests": [
+        { "name": "TestPostScore", "points": 4, "about": "good scores are stored and ranked", "see": "README.md, rule 2" },
+        { "name": "TestBadScores", "points": 3, "about": "bad scores get a 400 and a reason", "see": "README.md, rule 1" },
+        { "name": "TestTopScores", "points": 4, "about": "GET /scores sorts, filters and limits", "see": "README.md, rules 2 and 3" },
+        { "name": "TestGames", "points": 3, "about": "GET /games sums up each game", "see": "README.md, Part 1" },
+        { "name": "TestWebPage", "points": 1, "about": "GET / shows the page", "see": "README.md, A layout that works, step 5" },
+        { "name": "TestScoresSurviveRestart", "points": 4, "about": "scores are saved before you answer", "see": "README.md, rule 4" },
+        { "name": "TestDamagedFile", "points": 2, "about": "a damaged file stops the server, and isn't overwritten", "see": "README.md, rule 5" },
+        { "name": "TestManyAtOnce", "points": 4, "about": "no lost scores, and no data races", "see": "README.md, rule 6, and module 8 notes §5" },
+        { "name": "TestStopsCleanly", "points": 2, "about": "Ctrl+C exits with code 0", "see": "README.md, rule 7 and step 7" },
+        { "name": "TestBots", "points": 3, "about": "every bot sends every score", "see": "README.md, Part 2" }
+      ]
+    }
+  ]
+}

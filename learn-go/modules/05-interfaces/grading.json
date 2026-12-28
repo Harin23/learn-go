@@ -1,0 +1,23 @@
+{
+  "id": "05",
+  "title": "Interfaces",
+  "labs": [
+    {
+      "dir": "lab1-tournament",
+      "tests": [
+        { "name": "TestGames", "points": 4, "about": "all three cabinets follow their scoring rules", "see": "notes.md §1" },
+        { "name": "TestTournament", "points": 4, "about": "Tournament finds the best game", "see": "notes.md §1" },
+        { "name": "TestTournamentAcceptsAnyGame", "points": 3, "about": "Tournament runs a game it has never seen", "see": "notes.md §1 and §2" }
+      ]
+    },
+    {
+      "dir": "lab2-receipt",
+      "tests": [
+        { "name": "TestPrintReceipt", "points": 3, "about": "the receipt has every item and a total", "see": "notes.md §4" },
+        { "name": "TestPrintReceiptReportsErrors", "points": 2, "about": "a broken printer is reported", "see": "notes.md §4" },
+        { "name": "TestCountingWriter", "points": 4, "about": "CountingWriter passes data on and counts it", "see": "notes.md §5" },
+        { "name": "TestDescribe", "points": 4, "about": "Describe handles each kind of value", "see": "notes.md §6" }
+      ]
+    }
+  ]
+}

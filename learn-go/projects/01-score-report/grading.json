@@ -1,0 +1,17 @@
+{
+  "id": "p1",
+  "title": "Score Report",
+  "labs": [
+    {
+      "dir": ".",
+      "tests": [
+        { "name": "TestSampleReport", "points": 4, "about": "monday.txt gives the report in README.md", "see": "README.md, What it does" },
+        { "name": "TestTopPlayers", "points": 3, "about": "totals are added up, and ties are alphabetical", "see": "README.md, rule 1" },
+        { "name": "TestGames", "points": 3, "about": "games are in order, and the first best score wins", "see": "README.md, rule 2" },
+        { "name": "TestBadLines", "points": 4, "about": "bad lines are skipped and counted", "see": "README.md, rules 3 and 4" },
+        { "name": "TestTopFlag", "points": 2, "about": "-top changes how many players are shown", "see": "README.md, Getting started" },
+        { "name": "TestNoScores", "points": 2, "about": "empty input still prints a report", "see": "README.md, rule 5" }
+      ]
+    }
+  ]
+}

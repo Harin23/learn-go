@@ -1,0 +1,26 @@
+{
+  "id": "10",
+  "title": "JSON, files and HTTP",
+  "labs": [
+    {
+      "dir": "lab1-save-file",
+      "tests": [
+        { "name": "TestSaveFormat", "points": 3, "about": "the file has the right JSON names, and [] when empty", "see": "notes.md §1" },
+        { "name": "TestSaveThenLoad", "points": 3, "about": "what you save is what you load", "see": "notes.md §2 and §3" },
+        { "name": "TestLoadProblems", "points": 3, "about": "a missing file is fine, and a damaged one isn't", "see": "notes.md §3" },
+        { "name": "TestSaveError", "points": 2, "about": "Save reports it when it can't write", "see": "notes.md §3" }
+      ]
+    },
+    {
+      "dir": "lab2-arcade-api",
+      "race": true,
+      "tests": [
+        { "name": "TestListGames", "points": 3, "about": "GET /games lists games by name", "see": "notes.md §4" },
+        { "name": "TestGetGame", "points": 3, "about": "GET /games/{name} finds one, or returns 404", "see": "notes.md §4" },
+        { "name": "TestAddGame", "points": 4, "about": "POST /games handles good and bad requests", "see": "notes.md §2 and §4" },
+        { "name": "TestManyRequests", "points": 3, "about": "nothing is lost when requests overlap", "see": "notes.md §5" },
+        { "name": "TestLogRequests", "points": 3, "about": "the middleware logs, then passes the request on", "see": "notes.md §6" }
+      ]
+    }
+  ]
+}

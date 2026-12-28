@@ -1,0 +1,24 @@
+{
+  "id": "04",
+  "title": "Structs, methods and pointers",
+  "labs": [
+    {
+      "dir": "lab1-player",
+      "tests": [
+        { "name": "TestNewPlayer", "points": 2, "about": "new players start with 3 tokens", "see": "notes.md §5" },
+        { "name": "TestAddTokens", "points": 3, "about": "AddTokens changes the player, not a copy", "see": "notes.md §4" },
+        { "name": "TestSpend", "points": 3, "about": "Spend uses a token only if there is one", "see": "notes.md §4" },
+        { "name": "TestGiveTickets", "points": 3, "about": "GiveTickets moves everything or nothing", "see": "notes.md §3" }
+      ]
+    },
+    {
+      "dir": "lab2-claw",
+      "tests": [
+        { "name": "TestStateString", "points": 2, "about": "states print as words", "see": "notes.md §6" },
+        { "name": "TestInsertCoin", "points": 2, "about": "a coin wakes an idle machine, once", "see": "notes.md §6" },
+        { "name": "TestMove", "points": 3, "about": "the claw moves only when ready, and stays inside", "see": "notes.md §4" },
+        { "name": "TestGrab", "points": 4, "about": "Grab takes the prize and ends the turn", "see": "notes.md §4" }
+      ]
+    }
+  ]
+}

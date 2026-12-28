@@ -1,0 +1,23 @@
+{
+  "id": "06",
+  "title": "Errors",
+  "labs": [
+    {
+      "dir": "lab1-prize-counter",
+      "tests": [
+        { "name": "TestRedeemSuccess", "points": 3, "about": "a good redeem takes one prize and returns the change", "see": "notes.md §7" },
+        { "name": "TestRedeemErrors", "points": 5, "about": "each failure returns the right error, wrapped with the prize name", "see": "notes.md §3 and §4" },
+        { "name": "TestRedeemFailureChangesNothing", "points": 2, "about": "a failed redeem leaves the stock alone", "see": "notes.md §7" },
+        { "name": "TestExplain", "points": 4, "about": "Explain recognises errors, even when wrapped again", "see": "notes.md §3 and §4" }
+      ]
+    },
+    {
+      "dir": "lab2-settings",
+      "tests": [
+        { "name": "TestParseSetting", "points": 3, "about": "good lines are parsed, spaces and all", "see": "notes.md §7" },
+        { "name": "TestParseSettingErrors", "points": 4, "about": "bad lines return an error that wraps the cause", "see": "notes.md §2" },
+        { "name": "TestParseAll", "points": 4, "about": "ParseAll reports every bad line", "see": "notes.md §5" }
+      ]
+    }
+  ]
+}

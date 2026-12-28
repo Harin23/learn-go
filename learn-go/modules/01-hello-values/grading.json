@@ -1,0 +1,22 @@
+{
+  "id": "01",
+  "title": "Hello, values",
+  "labs": [
+    {
+      "dir": "lab1-welcome",
+      "tests": [
+        { "name": "TestGreeting", "points": 2, "about": "Greeting uses the name, or \"player one\"", "see": "notes.md §3 and §6" },
+        { "name": "TestMarquee", "points": 3, "about": "Marquee draws a box that fits the title", "see": "notes.md §8" },
+        { "name": "TestPlayerCard", "points": 2, "about": "PlayerCard formats all four values", "see": "notes.md §6" }
+      ]
+    },
+    {
+      "dir": "lab2-tokens",
+      "tests": [
+        { "name": "TestTokensForAndChange", "points": 3, "about": "tokens and change add up to what was paid", "see": "notes.md §4" },
+        { "name": "TestAverageScore", "points": 3, "about": "AverageScore keeps decimals and survives zero games", "see": "notes.md §4" },
+        { "name": "TestPriceLabel", "points": 2, "about": "PriceLabel always shows two digits of cents", "see": "notes.md §6" }
+      ]
+    }
+  ]
+}

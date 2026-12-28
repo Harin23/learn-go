@@ -1,0 +1,12 @@
+# binaries
+*.exe
+*.test
+*.out
+/bin/
+# editors and OS
+.DS_Store
+.idea/
+.vscode/
+# files your programs create while you play
+arcade-data.json
+savefile.json

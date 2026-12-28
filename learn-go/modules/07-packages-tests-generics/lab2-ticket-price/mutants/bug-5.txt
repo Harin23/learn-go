@@ -1,0 +1,26 @@
+package price
+
+import "errors"
+
+var ErrBadAge = errors.New("age can't be negative")
+
+func Price(age int, weekend bool) (int, error) {
+	if age < 0 {
+		return 0, ErrBadAge
+	}
+
+	switch {
+	case age < 5:
+		return 0, nil
+	case age >= 65:
+		return 700, nil
+	}
+	cents := 1000
+	if age <= 12 {
+		cents = 500
+	}
+	if weekend {
+		cents += 200
+	}
+	return cents, nil
+}

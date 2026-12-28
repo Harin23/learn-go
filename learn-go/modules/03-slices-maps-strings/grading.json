@@ -1,0 +1,23 @@
+{
+  "id": "03",
+  "title": "Slices, maps and strings",
+  "labs": [
+    {
+      "dir": "lab1-high-scores",
+      "tests": [
+        { "name": "TestTopScores", "points": 3, "about": "TopScores returns the best n, highest first", "see": "notes.md §2" },
+        { "name": "TestTopScoresLeavesInputAlone", "points": 3, "about": "TopScores doesn't touch the caller's slice", "see": "notes.md §3" },
+        { "name": "TestRemoveAt", "points": 3, "about": "RemoveAt drops exactly one entry", "see": "notes.md §3" },
+        { "name": "TestRemoveAtLeavesInputAlone", "points": 3, "about": "RemoveAt doesn't touch the caller's slice", "see": "notes.md §3" }
+      ]
+    },
+    {
+      "dir": "lab2-play-log",
+      "tests": [
+        { "name": "TestCountPlays", "points": 3, "about": "CountPlays counts every game", "see": "notes.md §4" },
+        { "name": "TestMostPlayed", "points": 4, "about": "MostPlayed is right, and stable on ties", "see": "notes.md §4" },
+        { "name": "TestInitials", "points": 4, "about": "Initials works for every alphabet", "see": "notes.md §5" }
+      ]
+    }
+  ]
+}

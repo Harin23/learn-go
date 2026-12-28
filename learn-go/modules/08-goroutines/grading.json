@@ -1,0 +1,25 @@
+{
+  "id": "08",
+  "title": "Goroutines",
+  "labs": [
+    {
+      "dir": "lab1-open-the-floor",
+      "race": true,
+      "tests": [
+        { "name": "TestRunAllResults", "points": 3, "about": "results come back in the right order", "see": "notes.md §3" },
+        { "name": "TestRunAllAtTheSameTime", "points": 4, "about": "the machines really run at the same time", "see": "notes.md §3" },
+        { "name": "TestBootAll", "points": 4, "about": "BootAll tries everything and joins the errors", "see": "notes.md §3, and module 6 §5" }
+      ]
+    },
+    {
+      "dir": "lab2-token-bank",
+      "race": true,
+      "tests": [
+        { "name": "TestBankBasics", "points": 3, "about": "the bank does its sums", "see": "notes.md §5" },
+        { "name": "TestBankIsSafe", "points": 4, "about": "no tokens vanish when many goroutines use it", "see": "notes.md §4 and §5" },
+        { "name": "TestTransfer", "points": 3, "about": "Transfer moves tokens, or changes nothing", "see": "notes.md §5" },
+        { "name": "TestTransferIsAllOrNothing", "points": 4, "about": "nobody ever sees half a transfer", "see": "notes.md §5, the two traps" }
+      ]
+    }
+  ]
+}

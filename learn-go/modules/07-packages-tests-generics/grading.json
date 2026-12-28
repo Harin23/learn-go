@@ -1,0 +1,28 @@
+{
+  "id": "07",
+  "title": "Packages, tests and generics",
+  "labs": [
+    {
+      "dir": "lab1-toolkit/kit",
+      "tests": [
+        { "name": "TestMap", "points": 3, "about": "Map changes every item, and can change the type", "see": "notes.md §6" },
+        { "name": "TestFilter", "points": 3, "about": "Filter keeps the right items, and leaves the input alone", "see": "notes.md §6" },
+        { "name": "TestCountBy", "points": 3, "about": "CountBy counts by any key", "see": "notes.md §6" },
+        { "name": "TestStack", "points": 4, "about": "Stack is last in, first out", "see": "notes.md §6" }
+      ]
+    },
+    {
+      "dir": "lab2-ticket-price",
+      "mutants": "price.go",
+      "tests": [
+        { "name": "passes-on-correct-code", "points": 3, "about": "your tests pass on the real price.go", "see": "notes.md §2 and §3" },
+        { "name": "bug-1", "points": 2, "about": "you catch bug 1", "see": "notes.md §4" },
+        { "name": "bug-2", "points": 2, "about": "you catch bug 2", "see": "notes.md §4" },
+        { "name": "bug-3", "points": 2, "about": "you catch bug 3", "see": "notes.md §4" },
+        { "name": "bug-4", "points": 2, "about": "you catch bug 4", "see": "notes.md §4" },
+        { "name": "bug-5", "points": 2, "about": "you catch bug 5", "see": "notes.md §4" },
+        { "name": "bug-6", "points": 2, "about": "you catch bug 6", "see": "notes.md §4" }
+      ]
+    }
+  ]
+}

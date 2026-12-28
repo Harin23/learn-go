@@ -1,0 +1,25 @@
+{
+  "id": "09",
+  "title": "Channels, select and context",
+  "labs": [
+    {
+      "dir": "lab1-conveyor",
+      "race": true,
+      "tests": [
+        { "name": "TestLoad", "points": 3, "about": "Load returns at once, sends everything, then closes", "see": "notes.md §3 and §4" },
+        { "name": "TestUnload", "points": 2, "about": "Unload reads until the belt closes", "see": "notes.md §3" },
+        { "name": "TestMerge", "points": 5, "about": "Merge passes everything on, and closes once at the end", "see": "notes.md §3" }
+      ]
+    },
+    {
+      "dir": "lab2-service-desk",
+      "race": true,
+      "tests": [
+        { "name": "TestWaitForCoin", "points": 3, "about": "WaitForCoin returns the coin, or gives up in time", "see": "notes.md §5" },
+        { "name": "TestFastest", "points": 4, "about": "Fastest returns the first answer and stops the rest", "see": "notes.md §6" },
+        { "name": "TestFastestCancelled", "points": 3, "about": "Fastest gives up when its context does", "see": "notes.md §6" },
+        { "name": "TestServeAll", "points": 5, "about": "ServeAll keeps order, and uses exactly the workers it has", "see": "notes.md §7" }
+      ]
+    }
+  ]
+}
