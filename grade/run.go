@@ -26,7 +26,7 @@ func gradeAndSave(root string, u Unit) error {
 	fmt.Printf("\n🕹  %s: %s\n", u.label(), u.Title)
 
 	rec := loadRecord(root, u)
-	rec.Failed = nil
+	rec.Failed, rec.Passed, rec.Tests = nil, 0, 0
 	rec.Changed = changedFiles(root, u)
 	if len(rec.Changed) > 0 {
 		fmt.Println("\n   ⚠ These course files differ from the originals, so this score may not be valid:")
@@ -51,7 +51,9 @@ func gradeAndSave(root string, u Unit) error {
 				continue
 			}
 			total += r.check.Points
+			rec.Tests++
 			if r.passed {
+				rec.Passed++
 				earned += r.check.Points
 				fmt.Printf("     ✔ %-28s %s\n", r.check.Name, r.check.About)
 				continue

@@ -68,7 +68,7 @@ git add .
 git commit -m "Start learn-go"
 ```
 
-Commit after every lab. If you put the repo on GitHub, the workflow in `.github/workflows/grade.yml` runs the grader on every push.
+Commit after every lab. If the repo is on GitHub, every push to `main` is graded there too: see [Scores on GitHub](grading.md#scores-on-github).
 
 ## If something's wrong
 

@@ -16,6 +16,8 @@ type Record struct {
 	Title   string   `json:"title"`
 	Auto    int      `json:"auto"`
 	Review  *int     `json:"review"` // nil until reviewed
+	Passed  int      `json:"tests_passed"`
+	Tests   int      `json:"tests"`
 	Graded  string   `json:"graded"`
 	Failed  []string `json:"failed,omitempty"`
 	Changed []string `json:"changed_course_files,omitempty"`

@@ -26,6 +26,21 @@ Every module and project is worth 100 points. **70 passes.**
 
 It needs no internet and no account.
 
+## Scores on GitHub
+
+The workflow in `.github/workflows/grade.yml` grades every unit when you push to `main` or open a pull request. You get a table that fills up as you finish modules:
+
+- **On the run's page:** open the **Actions** tab and click the latest run.
+- **On a pull request:** as one comment, which is updated each time you push.
+
+| Icon | Meaning |
+|---|---|
+| ✅ | All tests in the unit pass |
+| 🟡 | Some tests pass |
+| ⬜ | None yet |
+
+The run stays green while modules are unfinished. Review points appear once you commit the files that `/grade` puts in `grades/`.
+
 ## The review
 
 `/grade 3` starts the autograder, reads your code and your `answers.md`, and scores them with the rubric in the module's README. You get a short review in `grades/03-review.md`, and the score is recorded.
