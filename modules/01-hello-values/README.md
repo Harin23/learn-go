@@ -1,6 +1,6 @@
 # Module 1: Hello, values
 
-**Time:** about 2 hours · **Notes:** [notes.md](notes.md) · **Before this:** [setup](../../docs/setup.md)
+**Time:** about 2 hours · **Notes:** [notes.md](notes.md) · **Video:** [3 minutes](https://github.com/Harin23/learn-go/releases/download/lectures/go-01-hello-values.mp4) · **Before this:** [setup](../../docs/setup.md)
 
 > **Day 1.** The Gopher Arcade has run on the same tired Node server since forever. You've been hired to rewrite it in Go. First job: the welcome sign and the token machine.
 

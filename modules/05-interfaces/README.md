@@ -1,6 +1,6 @@
 # Module 5: Interfaces
 
-**Time:** about 2.5 hours · **Notes:** [notes.md](notes.md) · **Before this:** Module 4
+**Time:** about 2.5 hours · **Notes:** [notes.md](notes.md) · **Video:** [3 minutes](https://github.com/Harin23/learn-go/releases/download/lectures/go-05-interfaces.mp4) · **Before this:** Module 4
 
 > **Day 5.** Three new cabinets arrive, each from a different maker, and the tournament software only supports one. You'll write code that runs *any* game, including ones nobody has built yet.
 

@@ -1,6 +1,6 @@
 # Module 8: Goroutines
 
-**Time:** about 2.5 hours · **Notes:** [notes.md](notes.md) · **Before this:** Module 7
+**Time:** about 2.5 hours · **Notes:** [notes.md](notes.md) · **Video:** [3 minutes](https://github.com/Harin23/learn-go/releases/download/lectures/go-08-goroutines.mp4) · **Before this:** Module 7
 
 > **Day 8.** Opening the arcade takes 40 minutes, because the machines are switched on one at a time. Also, tokens keep vanishing on busy Saturdays. Both problems are about doing many things at once.
 

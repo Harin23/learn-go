@@ -1,6 +1,6 @@
 # Module 3: Slices, maps and strings
 
-**Time:** about 3 hours · **Notes:** [notes.md](notes.md) · **Before this:** Module 2
+**Time:** about 3 hours · **Notes:** [notes.md](notes.md) · **Video:** [3 minutes](https://github.com/Harin23/learn-go/releases/download/lectures/go-03-slices-maps-and-strings.mp4) · **Before this:** Module 2
 
 > **Day 3.** The high-score board shows the same three names twice, and nobody knows which game is popular. Time to fix the data.
 

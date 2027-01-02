@@ -1,6 +1,6 @@
 # Module 4: Structs, methods and pointers
 
-**Time:** about 3 hours · **Notes:** [notes.md](notes.md) · **Before this:** Module 3
+**Time:** about 3 hours · **Notes:** [notes.md](notes.md) · **Video:** [4 minutes](https://github.com/Harin23/learn-go/releases/download/lectures/go-04-structs-methods-and-pointers.mp4) · **Before this:** Module 3
 
 > **Day 4.** Players keep complaining that they add tokens and the balance doesn't change. Someone wrote the player code with copies instead of pointers. Fix that, then get the claw machine grabbing again.
 
