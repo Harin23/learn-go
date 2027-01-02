@@ -5,6 +5,7 @@ A hands-on Go course for people who already write JavaScript. No "what is a loop
 **The story:** an old arcade runs on a worn-out Node server, and you've been hired to rewrite it in Go. Each module fixes one part of it, from the token machine to the live leaderboard on opening night.
 
 - **10 modules**, each with short notes, two labs, three questions and a grade
+- **10 short videos**, one per module, 33 minutes in all. Each module page links to its video, or [download them all](https://github.com/Harin23/learn-go/releases/tag/lectures)
 - **3 projects:** a report tool, a text adventure and a leaderboard server with a web page
 - **About 40 hours.** At 4 hours a week, that's 10 weeks. (This is an estimate, so expect to be faster or slower.)
 - **No dependencies:** only Go's standard library

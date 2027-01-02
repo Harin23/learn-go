@@ -1,6 +1,6 @@
 # Module 10: JSON, files and HTTP
 
-**Time:** about 3 hours · **Notes:** [notes.md](notes.md) · **Before this:** Module 9
+**Time:** about 3 hours · **Notes:** [notes.md](notes.md) · **Video:** [3 minutes](https://github.com/Harin23/learn-go/releases/download/lectures/go-10-json-files-and-http.mp4) · **Before this:** Module 9
 
 > **Day 10.** Last piece. The arcade needs to remember its scores overnight, and the website needs an API. This is your home turf: it's Express, minus Express.
 

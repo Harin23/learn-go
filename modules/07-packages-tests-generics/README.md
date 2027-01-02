@@ -1,6 +1,6 @@
 # Module 7: Packages, tests and generics
 
-**Time:** about 3 hours · **Notes:** [notes.md](notes.md) · **Before this:** Module 6
+**Time:** about 3 hours · **Notes:** [notes.md](notes.md) · **Video:** [3 minutes](https://github.com/Harin23/learn-go/releases/download/lectures/go-07-packages-tests-and-generics.mp4) · **Before this:** Module 6
 
 > **Day 7.** Week one is nearly over and the code is getting big. You'll pull shared helpers into a package. Then you become the inspector: someone keeps breaking the entry prices, and your tests have to catch them.
 

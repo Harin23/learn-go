@@ -1,6 +1,6 @@
 # Module 6: Errors
 
-**Time:** about 2.5 hours · **Notes:** [notes.md](notes.md) · **Before this:** Module 5
+**Time:** about 2.5 hours · **Notes:** [notes.md](notes.md) · **Video:** [3 minutes](https://github.com/Harin23/learn-go/releases/download/lectures/go-06-errors.mp4) · **Before this:** Module 5
 
 > **Day 6.** The prize counter's only error message is "Something went wrong". Customers are not amused. In Go, errors are ordinary values, so you can make them say something useful.
 

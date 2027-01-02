@@ -1,6 +1,6 @@
 # Module 2: Flow and functions
 
-**Time:** about 2.5 hours · **Notes:** [notes.md](notes.md) · **Before this:** Module 1
+**Time:** about 2.5 hours · **Notes:** [notes.md](notes.md) · **Video:** [3 minutes](https://github.com/Harin23/learn-go/releases/download/lectures/go-02-flow-and-functions.mp4) · **Before this:** Module 1
 
 > **Day 2.** The prize wheel is stuck and the number-guessing booth has been out of order since spring. Both run on the same few ideas: loops, `switch`, and functions that return more than one thing.
 

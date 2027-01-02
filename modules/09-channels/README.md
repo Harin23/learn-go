@@ -1,6 +1,6 @@
 # Module 9: Channels, select and context
 
-**Time:** about 3 hours · **Notes:** [notes.md](notes.md) · **Before this:** Module 8
+**Time:** about 3 hours · **Notes:** [notes.md](notes.md) · **Video:** [3 minutes](https://github.com/Harin23/learn-go/releases/download/lectures/go-09-channels-select-and-context.mp4) · **Before this:** Module 8
 
 > **Day 9.** Prizes travel on conveyor belts, several staff serve one queue, and customers who've waited too long walk off. Time to let goroutines talk to each other.
 
